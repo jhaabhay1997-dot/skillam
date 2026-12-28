@@ -1,0 +1,78 @@
+-- Migration 009: Admission Applications, Document Verification & In-App Notifications (skil3775_admission)
+-- Non-destructive: creates new tables only.
+
+CREATE TABLE IF NOT EXISTS `admission_applications` (
+    `id` INT(11) UNSIGNED NOT NULL AUTO_INCREMENT,
+    `application_no` VARCHAR(32) NOT NULL,
+    `tracking_pin` VARCHAR(16) NOT NULL,
+    `enquiry_id` INT(11) UNSIGNED NULL DEFAULT NULL,
+    `full_name` VARCHAR(150) NOT NULL,
+    `phone` VARCHAR(20) NOT NULL,
+    `email` VARCHAR(150) NULL DEFAULT NULL,
+    `date_of_birth` DATE NULL DEFAULT NULL,
+    `gender` VARCHAR(20) NULL DEFAULT NULL,
+    `guardian_name` VARCHAR(150) NULL DEFAULT NULL,
+    `address` TEXT NULL,
+    `city` VARCHAR(100) NULL DEFAULT NULL,
+    `state` VARCHAR(100) NULL DEFAULT NULL,
+    `pincode` VARCHAR(12) NULL DEFAULT NULL,
+    `education_level` VARCHAR(80) NULL DEFAULT NULL,
+    `course_slug` VARCHAR(80) NOT NULL,
+    `course_title` VARCHAR(150) NOT NULL,
+    `preferred_branch` VARCHAR(100) NULL DEFAULT NULL,
+    `preferred_batch_timing` VARCHAR(80) NULL DEFAULT NULL,
+    `status` ENUM('submitted','under_review','counselling_scheduled','documents_verified','admitted','rejected') NOT NULL DEFAULT 'submitted',
+    `assigned_counsellor_id` INT(11) NULL DEFAULT NULL,
+    `appointment_at` DATETIME NULL DEFAULT NULL,
+    `follow_up_date` DATE NULL DEFAULT NULL,
+    `counsellor_remarks` TEXT NULL,
+    `converted_student_id` INT(10) NULL DEFAULT NULL,
+    `converted_examinee_id` INT(11) NULL DEFAULT NULL,
+    `allocated_batch_id` INT(11) UNSIGNED NULL DEFAULT NULL,
+    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uq_app_no` (`application_no`),
+    KEY `idx_app_phone` (`phone`),
+    KEY `idx_app_status` (`status`),
+    KEY `idx_app_counsellor` (`assigned_counsellor_id`),
+    KEY `idx_app_enquiry` (`enquiry_id`),
+    KEY `idx_app_followup` (`follow_up_date`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `application_documents` (
+    `id` INT(11) UNSIGNED NOT NULL AUTO_INCREMENT,
+    `application_id` INT(11) UNSIGNED NOT NULL,
+    `doc_type` VARCHAR(64) NOT NULL DEFAULT 'other',
+    `doc_title` VARCHAR(150) NOT NULL,
+    `file_path` VARCHAR(255) NOT NULL,
+    `mime_type` VARCHAR(100) NULL DEFAULT NULL,
+    `file_size` INT(11) NOT NULL DEFAULT 0,
+    `verification_status` ENUM('pending','verified','rejected') NOT NULL DEFAULT 'pending',
+    `verified_by` INT(11) NULL DEFAULT NULL,
+    `verified_at` DATETIME NULL DEFAULT NULL,
+    `verification_note` VARCHAR(255) NULL DEFAULT NULL,
+    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    KEY `idx_ad_app` (`application_id`),
+    KEY `idx_ad_status` (`verification_status`),
+    CONSTRAINT `fk_ad_app` FOREIGN KEY (`application_id`) REFERENCES `admission_applications` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `notifications` (
+    `id` BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+    `recipient_type` ENUM('staff','student') NOT NULL,
+    `recipient_id` INT(11) NOT NULL,
+    `recipient_role` VARCHAR(32) NULL DEFAULT NULL,
+    `event_type` VARCHAR(64) NOT NULL,
+    `title` VARCHAR(200) NOT NULL,
+    `message` TEXT NOT NULL,
+    `link_url` VARCHAR(255) NULL DEFAULT NULL,
+    `is_read` TINYINT(1) NOT NULL DEFAULT 0,
+    `read_at` DATETIME NULL DEFAULT NULL,
+    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    KEY `idx_notif_recipient` (`recipient_type`, `recipient_id`, `is_read`),
+    KEY `idx_notif_event` (`event_type`),
+    KEY `idx_notif_created` (`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

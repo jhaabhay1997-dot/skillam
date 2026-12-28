@@ -1,0 +1,196 @@
+/* Skillam In-App Notification Bell & Drawer */
+.sk-notif-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.sk-notif-bell {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border, #e2d5c3);
+    background: var(--color-white, #fff);
+    color: var(--color-deep-wine, #512333);
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.sk-notif-bell:hover {
+    background: var(--color-light-beige, #f5efe5);
+    transform: translateY(-1px);
+}
+
+.sk-notif-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--color-wine, #722f45);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 18px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.sk-notif-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 16, 20, 0.4);
+    z-index: 1090;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.sk-notif-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.sk-notif-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(400px, 94vw);
+    background: var(--color-warm-cream, #faf7f0);
+    border-left: 1px solid var(--color-border, #e2d5c3);
+    box-shadow: -8px 0 30px rgba(0, 0, 0, 0.16);
+    z-index: 1100;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.22s ease;
+}
+
+.sk-notif-drawer.is-open {
+    transform: translateX(0);
+}
+
+.sk-notif-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 1rem 1.15rem;
+    background: linear-gradient(135deg, var(--color-deep-wine, #512333), var(--color-wine, #722f45));
+    color: #fff;
+}
+
+.sk-notif-head h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-family: var(--font-serif, serif);
+    color: #fff;
+}
+
+.sk-notif-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.sk-notif-markall {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+    padding: 0.25rem 0.55rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sk-notif-close {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 1.25rem;
+    cursor: pointer;
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.15rem 0.4rem;
+}
+
+.sk-notif-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.sk-notif-item {
+    background: #fff;
+    border: 1px solid var(--color-border, #e2d5c3);
+    border-radius: 10px;
+    padding: 0.75rem 0.85rem;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+    display: flex;
+    gap: 0.65rem;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.sk-notif-item.is-unread {
+    border-left: 4px solid var(--color-wine, #722f45);
+    background: #fffcf7;
+}
+
+.sk-notif-item:hover {
+    border-color: var(--color-wine, #722f45);
+}
+
+.sk-notif-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--color-light-beige, #f5efe5);
+    color: var(--color-wine, #722f45);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.85rem;
+}
+
+.sk-notif-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-charcoal, #2d2428);
+    margin-bottom: 0.2rem;
+}
+
+.sk-notif-msg {
+    font-size: 0.8rem;
+    color: var(--color-text-muted, #6c5d63);
+    line-height: 1.4;
+}
+
+.sk-notif-time {
+    font-size: 0.72rem;
+    color: var(--color-text-muted, #6c5d63);
+    margin-top: 0.3rem;
+}
+
+.sk-notif-empty {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--color-text-muted, #6c5d63);
+    font-size: 0.875rem;
+}
